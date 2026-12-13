@@ -1,5 +1,8 @@
 #🚀 AI-Powered IC Architecture Studio
 
+Working Link: https://slice-ai-7x9x.vercel.app
+
+
 Our idea is to bring complex IC design into a smooth, visual, and easy-to-understand software experience.
 
 This project is an AI-assisted hardware architecture platform that allows users to visually design AI accelerators and custom chips, then automatically generate clean, synthesizable Verilog RTL.
