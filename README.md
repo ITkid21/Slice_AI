@@ -106,6 +106,17 @@ simply run the `start_app.bat` script in the root directory.
 3. Run: `npm run dev`
    (App runs at http://localhost:5173)
 
+## Deploy the frontend on Vercel
+
+The Vercel deployment serves the Vite frontend. Deploy the FastAPI backend separately using the existing `render.yaml` configuration.
+
+1. Deploy the backend and note its public URL.
+2. Import this repository into Vercel and set the project **Root Directory** to `frontend`. Add `VITE_API_BASE_URL` with the backend URL (for example, `https://your-backend.onrender.com`). The included `vercel.json` configures the Vite build and client-side routes.
+3. Deploy the frontend and note its Vercel origin (for example, `https://your-project.vercel.app`).
+4. In Render, set `FRONTEND_ORIGINS` to the Vercel origin. Separate multiple allowed origins with commas, then redeploy the backend.
+
+Local development continues to use `http://127.0.0.1:8000` by default. AI-provider keys should be configured only on the backend.
+
 ## Features
 - **Specification Input**: Configure Purpose, Frequency, Power, Node, Memory, Standards.
 - **Feasibility Engine**: Checks for unrealistic constraints (e.g., >1.5GHz at 100nm).

@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from models import ChipSpecification
@@ -8,6 +10,12 @@ from models import ChipSpecification, ArchitectureGraph
 
 app = FastAPI(title="SiliceAI Architect Backend")
 
+frontend_origins = [
+    origin.strip()
+    for origin in os.environ.get("FRONTEND_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -16,7 +24,8 @@ app.add_middleware(
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "https://sliceai-96926.web.app",
-        "https://sliceai-96926.firebaseapp.com"
+        "https://sliceai-96926.firebaseapp.com",
+        *frontend_origins,
     ],
     allow_credentials=True,
     allow_methods=["*"],

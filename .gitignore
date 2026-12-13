@@ -9,6 +9,7 @@ key.env
 !precomputed_analysis.json
 !firebase.json
 !package.json
+!vercel.json
 
 # Node
 node_modules/

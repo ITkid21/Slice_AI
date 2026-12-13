@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { parseAiSpec } from '../api';
 
 const SpecForm = ({ onSubmit, isLoading, initialSpec }) => {
     const [formData, setFormData] = useState({
@@ -75,16 +76,9 @@ const SpecForm = ({ onSubmit, isLoading, initialSpec }) => {
         if (!aiInput.trim()) return;
         setIsAiLoading(true);
         try {
-            const res = await fetch('http://localhost:8000/ai/parse', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: aiInput })
-            });
-            if (res.ok) {
-                const data = await res.json();
-                if (data && !data.error) {
-                    setFormData(prev => ({ ...prev, ...data }));
-                }
+            const data = await parseAiSpec(aiInput);
+            if (data && !data.error) {
+                setFormData(prev => ({ ...prev, ...data }));
             }
         } catch (err) {
             console.error("AI Parse Error:", err);
